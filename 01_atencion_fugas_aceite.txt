@@ -1,0 +1,49 @@
+DOCUMENTO DE REFERENCIA PARA PRUEBAS - PROYECTO N8N METROPOLITANO
+AVISO: contenido de ejemplo redactado para probar el flujo RAG. No proviene de los
+procedimientos oficiales del Metropolitano. Debe validarse o reemplazarse por los
+documentos oficiales antes de utilizarse en operación real.
+
+ATENCIÓN Y DERIVACIÓN DE FUGAS DE ACEITE
+
+1. OBJETIVO
+Establecer las acciones iniciales y la derivación de una fuga de aceite detectada en una
+unidad, en el patio de mantenimiento o durante una inspección.
+
+2. ÁREA RESPONSABLE
+La evaluación técnica y la reparación corresponden al área de Mantenimiento. Operaciones
+participa cuando la fuga obliga a retirar una unidad del servicio o afecta la continuidad
+operativa.
+
+3. ACCIONES INICIALES CUANDO SE DETECTA UNA FUGA DE ACEITE
+a) Mantener distancia segura y evitar el contacto directo con el fluido.
+b) Señalizar y delimitar la zona para impedir el tránsito de personas y unidades sobre el
+   derrame, por riesgo de resbalones.
+c) No operar la unidad con fuga activa hasta contar con la evaluación técnica de Mantenimiento.
+d) Si existe riesgo de incendio, alejar posibles fuentes de ignición cercanas.
+e) Contener el derrame con material absorbente únicamente cuando sea seguro hacerlo.
+f) Registrar el reporte con identificador, fecha, ubicación, descripción de lo observado y,
+   si es seguro, evidencia fotográfica.
+g) Notificar a Mantenimiento para la evaluación técnica.
+h) Si la unidad está en servicio, informar a Operaciones para evaluar su retiro o reemplazo.
+
+4. CLASIFICACIÓN ORIENTATIVA
+- Mancha o rastro de aceite sin evidencia de fuga activa, hallado en una inspección
+  preventiva: prioridad Baja o Media, según la evaluación.
+- Fuga de aceite activa: prioridad Alta, por posible impacto en la disponibilidad o la seguridad.
+- Fuga activa con riesgo de incendio, pérdida de control de la unidad o riesgo inmediato para
+  personas o activos: prioridad Crítica con escalamiento inmediato.
+La prioridad final depende de los detalles del reporte, no solo del tipo de incidencia.
+
+5. INFORMACIÓN MÍNIMA DEL REPORTE
+Identificador de la incidencia, fecha y hora, ubicación, descripción de la fuga (si es activa
+o no, extensión aproximada), unidad o activo afectado cuando aplique y quién reporta.
+
+6. COORDINACIÓN
+Se recomienda una reunión de coordinación cuando la fuga requiere análisis conjunto entre
+Mantenimiento y Operaciones, por ejemplo para definir el retiro de una unidad o las acciones
+de reparación. La reunión nunca reemplaza ni retrasa la atención inmediata de una fuga con
+riesgo.
+
+7. SEGUIMIENTO
+La incidencia se considera atendida solo cuando el responsable de Mantenimiento lo confirma.
+Programar una reunión no significa que la fuga esté resuelta.

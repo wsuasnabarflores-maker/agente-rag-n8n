@@ -1,0 +1,45 @@
+DOCUMENTO DE REFERENCIA PARA PRUEBAS - PROYECTO N8N METROPOLITANO
+AVISO: contenido de ejemplo redactado para probar el flujo RAG. No proviene de los
+procedimientos oficiales del Metropolitano. Debe validarse o reemplazarse por los
+documentos oficiales antes de utilizarse en operación real.
+
+GESTIÓN INICIAL DE FALLAS MECÁNICAS
+
+1. OBJETIVO
+Definir la gestión inicial de una falla mecánica reportada en una unidad o activo, de modo que
+se determine rápidamente si existe riesgo inmediato y se derive al área correcta.
+
+2. ÁREA RESPONSABLE
+Las fallas mecánicas son atendidas por el área de Mantenimiento. Operaciones se coordina con
+Mantenimiento cuando la falla afecta el servicio, por ejemplo si una unidad debe retirarse de
+ruta o reemplazarse.
+
+3. PASOS DE LA GESTIÓN INICIAL
+a) Recibir el reporte y registrar lo observado tal como se informó: síntomas, momento,
+   ubicación y condiciones. No se diagnostica la causa sin evaluación técnica.
+b) Determinar si hay posible riesgo inmediato para personas, activos o la continuidad del
+   servicio.
+c) Si hay riesgo inmediato: clasificar la incidencia como Crítica, asegurar la unidad o la zona
+   y escalar de inmediato. No se espera a una reunión para actuar.
+d) Si no hay riesgo inmediato: derivar a Mantenimiento para evaluación técnica y definir
+   prioridad según el impacto en la disponibilidad o la seguridad.
+e) Informar a Operaciones cuando la falla pueda afectar el servicio.
+f) Registrar el resultado y mantener la trazabilidad de las acciones.
+
+4. SITUACIONES QUE SUGIEREN POSIBLE RIESGO INMEDIATO (ORIENTATIVO)
+Humo o fuego, pérdida de capacidad de frenado o de dirección, ruidos severos acompañados de
+pérdida de control, fugas con riesgo de incendio o cualquier condición que ponga en peligro a
+personas o activos. Ante la duda razonable sobre el riesgo, se prioriza la seguridad y se
+trata como Crítica hasta que Mantenimiento la evalúe.
+
+5. FALLA SIN RIESGO INMEDIATO PERO CON IMPACTO EN LA DISPONIBILIDAD
+Prioridad Alta si requiere atención prioritaria por posible impacto en la disponibilidad o la
+seguridad. Prioridad Media si requiere evaluación y seguimiento sin impacto inmediato conocido.
+
+6. REUNIONES DE COORDINACIÓN
+Una reunión es útil para definir acciones entre áreas (por ejemplo, retiro de la unidad y plan
+de reparación). Duración estándar de 30 minutos; 60 minutos para casos que requieran análisis
+más amplio. En fallas críticas la reunión es complementaria y nunca condiciona la atención.
+
+7. CIERRE
+La incidencia pasa a Atendida solo con confirmación del responsable de Mantenimiento.

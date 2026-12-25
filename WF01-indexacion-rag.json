@@ -1,0 +1,183 @@
+{
+  "name": "WF01 - Indexación RAG",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3ba592d5-f7bc-4b72-8b1e-22fed96d2750",
+      "name": "Iniciar indexación",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        208
+      ],
+      "notes": "Ejecutar manualmente. Simple Vector Store vive en memoria: hay que volver a ejecutar este workflow tras cada reinicio de n8n."
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "42c8f27b-328d-4c36-a2e3-84d9e610cdbf",
+      "name": "Leer documentos TXT",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        208
+      ],
+      "notes": "Completar manualmente la ruta de los TXT (patrón glob). Lee del disco del servidor de n8n; en n8n Cloud no hay acceso a disco: sustituir por Google Drive o HTTP Request (mismo campo binario data)."
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "id",
+          "value": "metropolitano_procedimientos"
+        },
+        "clearStore": true
+      },
+      "id": "5c896576-3cf2-4a06-942a-069ee16634a3",
+      "name": "Simple Vector Store - Indexar",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        208
+      ],
+      "notes": "Clave de colección: metropolitano_procedimientos. WF02 debe usar exactamente la misma clave. clearStore evita duplicados al reindexar."
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "d201e0a6-fc53-40e3-85e2-63e491ed53c2",
+      "name": "OpenAI Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        432
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "Gateway credits",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "fuente",
+                "value": "procedimientos_metropolitano"
+              }
+            ]
+          }
+        }
+      },
+      "id": "ebb57cd2-b78f-4ed1-9235-b24cb1569b41",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        576,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 150,
+        "options": {}
+      },
+      "id": "b2310395-f03d-4876-81f8-8dc77b206851",
+      "name": "Recursive Character Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        656,
+        640
+      ],
+      "notes": "Fragmentos de 800 caracteres con solapamiento de 150."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Iniciar indexación": {
+      "main": [
+        [
+          {
+            "node": "Leer documentos TXT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer documentos TXT": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store - Indexar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store - Indexar",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store - Indexar",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "errorWorkflow": "9rR2oKT7PTsmzK0i"
+  },
+  "versionId": "af8bf4a1-5082-4f94-8689-c4694324b4e2",
+  "meta": {
+    "instanceId": "a665d8f3dc49ed9e50013b2961f794bbfcc2c7b89cc3fb4b6643b03a1279446a"
+  },
+  "nodeGroups": [],
+  "id": "5ZuOwRkNmJowQtFw",
+  "tags": []
+}

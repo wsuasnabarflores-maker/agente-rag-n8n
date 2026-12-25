@@ -1,0 +1,44 @@
+DOCUMENTO DE REFERENCIA PARA PRUEBAS - PROYECTO N8N METROPOLITANO
+AVISO: contenido de ejemplo redactado para probar el flujo RAG. No proviene de los
+procedimientos oficiales del Metropolitano. Debe validarse o reemplazarse por los
+documentos oficiales antes de utilizarse en operación real.
+
+RECEPCIÓN Y CLASIFICACIÓN DE INCIDENCIAS OPERATIVAS
+
+1. OBJETIVO
+Definir cómo se recibe, valida, clasifica y registra una incidencia operativa.
+
+2. DATOS DEL REPORTE
+Todo reporte debe incluir: identificador único, fecha, descripción, ubicación, quién reporta
+y tipo de incidencia. El identificador, la descripción y la ubicación son obligatorios. Si no
+se informa la fecha, se asigna la fecha de recepción.
+
+3. VALIDACIÓN
+- El identificador debe ser único. Un mismo reporte no genera más de un registro.
+- La descripción no puede estar vacía.
+- La ubicación no puede estar vacía.
+- Si faltan datos obligatorios se informa qué campos faltan y no se continúa el análisis.
+
+4. CLASIFICACIÓN
+Cada incidencia recibe una categoría, una prioridad (Baja, Media, Alta o Crítica) y un área
+responsable (Mantenimiento u Operaciones). La clasificación se apoya en los procedimientos
+documentados y no inventa diagnósticos técnicos ni responsables.
+
+5. ESTADOS DE LA INCIDENCIA
+- Registrada: la incidencia fue recibida, clasificada y registrada.
+- En coordinación: existe una reunión de coordinación programada y confirmada.
+- Atendida: solo se usa cuando el responsable confirma la atención. El sistema no marca una
+  incidencia como atendida por iniciativa propia.
+
+6. DUPLICADOS
+Si se recibe un identificador ya registrado, no se crea otra incidencia ni otra reunión. Si el
+registro existe pero quedó incompleto, se completa el mismo registro en lugar de crear uno nuevo.
+
+7. REUNIONES DE COORDINACIÓN
+Se recomienda una reunión cuando hay necesidad de análisis conjunto, coordinación entre áreas
+o definición de acciones. Se usan 30 minutos como duración estándar y 60 minutos para casos
+que requieran análisis más amplio. Crear una reunión no significa que la incidencia esté
+resuelta.
+
+8. TRAZABILIDAD
+El resultado del proceso queda registrado y los errores técnicos se conservan para su revisión.

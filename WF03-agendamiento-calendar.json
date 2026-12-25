@@ -1,0 +1,714 @@
+{
+  "name": "WF03 - Agendamiento Google Calendar",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "id"
+            },
+            {
+              "name": "descripcion"
+            },
+            {
+              "name": "ubicacion"
+            },
+            {
+              "name": "prioridad"
+            },
+            {
+              "name": "accion_recomendada"
+            },
+            {
+              "name": "requiere_reunion",
+              "type": "boolean"
+            },
+            {
+              "name": "duracion_reunion_minutos",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "00af4d7b-d152-4117-bd68-ec7b3700f705",
+      "name": "Recibir incidencia",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        96
+      ],
+      "notes": "Invocado desde WF02 con los datos de la incidencia ya analizada."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "hora_inicio",
+              "type": "number",
+              "value": 9
+            },
+            {
+              "id": "c2",
+              "name": "hora_fin",
+              "type": "number",
+              "value": 18
+            },
+            {
+              "id": "c3",
+              "name": "dias_habiles",
+              "type": "number",
+              "value": 5
+            },
+            {
+              "id": "c4",
+              "name": "paso_minutos",
+              "type": "number",
+              "value": 30
+            },
+            {
+              "id": "c5",
+              "name": "zona_horaria",
+              "type": "string",
+              "value": "America/Lima"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "1f68182e-a6e2-46a4-a125-7ab7f7f53a82",
+      "name": "Configuración de horario",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        224
+      ],
+      "notes": "Parámetros configurables: horario laboral (hora inicio/fin), días hábiles a explorar, paso en minutos y zona horaria."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.requiere_reunion }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "72adb075-b7f6-41cf-bb01-2d9a62b7e432",
+      "name": "¿Requiere reunión?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        496,
+        224
+      ],
+      "notes": "Si requiere_reunion es false, el agendamiento termina aquí."
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1pbmVy8jDGOp0yv4mKHve675bJTl4aoHt-GNuOEdvKZ8",
+          "mode": "list",
+          "cachedResultName": "BD – Gestión de Incidencias Metropolitano",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pbmVy8jDGOp0yv4mKHve675bJTl4aoHt-GNuOEdvKZ8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Incidencias"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id",
+              "lookupValue": "={{ $('Configuración de horario').item.json.id }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "id": "6b4efd0e-5821-412f-96c7-3854ada3b95b",
+      "name": "Buscar reunión existente",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        224
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fcS2EL6rO7bQPX4Q",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Control de duplicados: busca el ID de incidencia en la hoja Incidencias. Completar manualmente documento y hoja."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.evento_calendar_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8723137a-781b-40ea-b3e6-ff5d35b2ed7d",
+      "name": "¿Sin reunión previa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1024,
+        224
+      ],
+      "notes": "Solo continúa si la incidencia no tiene ya un evento_calendar_id."
+    },
+    {
+      "parameters": {
+        "jsCode": "const base = $('Configuración de horario').first().json;\nconst tz = base.zona_horaria;\nconst dur = Number(base.duracion_reunion_minutos) === 60 ? 60 : 30;\nconst step = Number(base.paso_minutos) || 30;\nconst startMin = Number(base.hora_inicio) * 60;\nconst endMin = Number(base.hora_fin) * 60;\nconst maxDays = Number(base.dias_habiles) || 5;\nconst now = $now.setZone(tz);\nconst today = now.startOf('day');\nconst out = [];\nlet biz = 0;\nfor (let d = 0; d < 21 && biz < maxDays; d++) {\n  const day = today.plus({ days: d });\n  if (day.weekday > 5) continue;\n  biz++;\n  for (let m = startMin; m + dur <= endMin; m += step) {\n    const s = day.plus({ minutes: m });\n    if (s <= now) continue;\n    out.push({ json: Object.assign({}, base, { duracion_reunion_minutos: dur, start: s.toISO(), end: s.plus({ minutes: dur }).toISO() }) });\n  }\n}\nreturn out;"
+      },
+      "id": "b265d7fb-fdda-4dbe-9049-c78b8431b932",
+      "name": "Generar franjas candidatas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        224
+      ],
+      "notes": "Genera intervalos dentro del horario laboral para los próximos días hábiles configurados, desde la hora actual. No inventa horarios: solo propone candidatos que luego se validan con Availability."
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "rpaflores4@gmail.com",
+          "mode": "list",
+          "cachedResultName": "rpaflores4@gmail.com"
+        },
+        "timeMin": "={{ $json.start }}",
+        "timeMax": "={{ $json.end }}",
+        "options": {
+          "outputFormat": "availability"
+        }
+      },
+      "id": "0dcb9ab1-9149-4083-a0c2-96fc1aa75a91",
+      "name": "Consultar disponibilidad Maintenance",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        1552,
+        224
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "GuBnTAQFd6uHO76f",
+          "name": "Google Calendar account"
+        }
+      },
+      "notes": "Completar manualmente: seleccionar el calendario Maintenance. Se consulta cada franja candidata."
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ Object.assign({}, $('Generar franjas candidatas').item.json, { available: $json.available }) }}",
+        "options": {}
+      },
+      "id": "b1e5ecf4-f0a5-46c2-be11-f18c7bb4d840",
+      "name": "Unir franja y disponibilidad",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1776,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.available }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6b77d2ef-e943-47d0-8b3d-b072c0507d75",
+      "name": "Solo franjas libres",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        2000,
+        224
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8adebaca-e032-462b-b7b3-4860854eb192",
+      "name": "Primera franja libre",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        2224,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.available }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7f3367fe-7a65-48ee-a78b-6d61441b803f",
+      "name": "¿Hay disponibilidad confirmada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1808,
+        96
+      ],
+      "notes": "El evento solo se crea si Availability confirmó la franja."
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "rpaflores4@gmail.com",
+          "mode": "list",
+          "cachedResultName": "rpaflores4@gmail.com"
+        },
+        "start": "={{ $json.start }}",
+        "end": "={{ $json.end }}",
+        "additionalFields": {
+          "description": "={{ \"Código de incidencia: \" + $json.id + \"\\nDescripción: \" + $json.descripcion + \"\\nPrioridad: \" + $json.prioridad + \"\\nUbicación: \" + $json.ubicacion + \"\\nAcción recomendada: \" + $json.accion_recomendada }}",
+          "summary": "={{ \"Revisión de incidencia – \" + $json.id }}"
+        }
+      },
+      "id": "68ef36e0-ef1d-45bb-9ef8-3a1dbe9cf2ce",
+      "name": "Crear evento en Maintenance",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        2080,
+        128
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "GuBnTAQFd6uHO76f",
+          "name": "Google Calendar account"
+        }
+      },
+      "notes": "Completar manualmente: calendario Maintenance y, si se desea, los correos de los responsables de Mantenimiento en Additional Fields > Attendees (no se inventan direcciones)."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1pbmVy8jDGOp0yv4mKHve675bJTl4aoHt-GNuOEdvKZ8",
+          "mode": "list",
+          "cachedResultName": "BD – Gestión de Incidencias Metropolitano",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pbmVy8jDGOp0yv4mKHve675bJTl4aoHt-GNuOEdvKZ8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Incidencias"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "id"
+          ],
+          "value": {
+            "id": "={{ $('Primera franja libre').item.json.id }}",
+            "fecha_reunion": "={{ $json.start.dateTime }}",
+            "evento_calendar_id": "={{ $json.id }}",
+            "estado": "Reunión programada"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_reunion",
+              "displayName": "fecha_reunion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "evento_calendar_id",
+              "displayName": "evento_calendar_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a3795614-9dab-4594-ba88-2c402f7b9ffd",
+      "name": "Registrar reunión en Incidencias",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2304,
+        128
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fcS2EL6rO7bQPX4Q",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Solo se ejecuta si Google Calendar confirmó la creación. Guarda fecha_reunion y evento_calendar_id."
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1pbmVy8jDGOp0yv4mKHve675bJTl4aoHt-GNuOEdvKZ8",
+          "mode": "list",
+          "cachedResultName": "BD – Gestión de Incidencias Metropolitano",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pbmVy8jDGOp0yv4mKHve675bJTl4aoHt-GNuOEdvKZ8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Incidencias"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "id"
+          ],
+          "value": {
+            "id": "={{ $('Configuración de horario').item.json.id }}",
+            "estado": "Reunión pendiente - sin disponibilidad"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3614990b-f06c-4df9-a1bb-689c00689895",
+      "name": "Registrar sin disponibilidad",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2192,
+        192
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fcS2EL6rO7bQPX4Q",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "No se encontró franja libre: se registra el estado sin afirmar que la reunión fue programada."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Recibir incidencia": {
+      "main": [
+        [
+          {
+            "node": "Configuración de horario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuración de horario": {
+      "main": [
+        [
+          {
+            "node": "¿Requiere reunión?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Requiere reunión?": {
+      "main": [
+        [
+          {
+            "node": "Buscar reunión existente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar reunión existente": {
+      "main": [
+        [
+          {
+            "node": "¿Sin reunión previa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Sin reunión previa?": {
+      "main": [
+        [
+          {
+            "node": "Generar franjas candidatas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generar franjas candidatas": {
+      "main": [
+        [
+          {
+            "node": "Consultar disponibilidad Maintenance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar disponibilidad Maintenance": {
+      "main": [
+        [
+          {
+            "node": "Unir franja y disponibilidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unir franja y disponibilidad": {
+      "main": [
+        [
+          {
+            "node": "Solo franjas libres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solo franjas libres": {
+      "main": [
+        [
+          {
+            "node": "Primera franja libre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Primera franja libre": {
+      "main": [
+        [
+          {
+            "node": "¿Hay disponibilidad confirmada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Hay disponibilidad confirmada?": {
+      "main": [
+        [
+          {
+            "node": "Crear evento en Maintenance",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar sin disponibilidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear evento en Maintenance": {
+      "main": [
+        [
+          {
+            "node": "Registrar reunión en Incidencias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "errorWorkflow": "9rR2oKT7PTsmzK0i"
+  },
+  "versionId": "f0142aee-dade-4c9c-a7d7-8681842d26a6",
+  "meta": {
+    "instanceId": "a665d8f3dc49ed9e50013b2961f794bbfcc2c7b89cc3fb4b6643b03a1279446a"
+  },
+  "nodeGroups": [
+    {
+      "id": "cd34a875-fd9b-4968-9ffd-8ea44f6abf9e",
+      "name": "Validar solicitud",
+      "nodeIds": [
+        "1f68182e-a6e2-46a4-a125-7ab7f7f53a82",
+        "72adb075-b7f6-41cf-bb01-2d9a62b7e432"
+      ],
+      "description": "Recibe la incidencia analizada por WF02 y comprueba si requiere reunión, con el horario laboral configurable."
+    },
+    {
+      "id": "99934980-15e5-4ecc-b042-20b3adb33544",
+      "name": "Evitar duplicados",
+      "nodeIds": [
+        "6b4efd0e-5821-412f-96c7-3854ada3b95b",
+        "8723137a-781b-40ea-b3e6-ff5d35b2ed7d"
+      ],
+      "description": "Busca en Google Sheets si la incidencia ya tiene un evento, usando el ID como clave de control."
+    },
+    {
+      "id": "25a7f4cd-3528-4b1a-947c-dffbcdb10a76",
+      "name": "Buscar franja libre",
+      "nodeIds": [
+        "b265d7fb-fdda-4dbe-9049-c78b8431b932",
+        "0dcb9ab1-9149-4083-a0c2-96fc1aa75a91",
+        "b1e5ecf4-f0a5-46c2-be11-f18c7bb4d840",
+        "6b77d2ef-e943-47d0-8b3d-b072c0507d75",
+        "8adebaca-e032-462b-b7b3-4860854eb192"
+      ],
+      "description": "Propone franjas de 30 min en horario laboral y conserva la primera que Google Calendar confirma libre."
+    },
+    {
+      "id": "a6edde74-1e95-48b3-95de-915a0c4246e7",
+      "name": "Agendar y registrar",
+      "nodeIds": [
+        "68ef36e0-ef1d-45bb-9ef8-3a1dbe9cf2ce",
+        "a3795614-9dab-4594-ba88-2c402f7b9ffd"
+      ],
+      "description": "Crea el evento en Maintenance y guarda fecha e ID del evento solo tras la confirmación de Calendar."
+    }
+  ],
+  "id": "uJsSbdYx1zymfQq7",
+  "tags": []
+}

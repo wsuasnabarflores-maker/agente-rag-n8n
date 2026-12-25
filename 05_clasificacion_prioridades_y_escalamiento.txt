@@ -1,0 +1,48 @@
+DOCUMENTO DE REFERENCIA PARA PRUEBAS - PROYECTO N8N METROPOLITANO
+AVISO: contenido de ejemplo redactado para probar el flujo RAG. No proviene de los
+procedimientos oficiales del Metropolitano. Debe validarse o reemplazarse por los
+documentos oficiales antes de utilizarse en operación real.
+
+CLASIFICACIÓN DE PRIORIDADES Y ESCALAMIENTO
+
+1. NIVELES DE PRIORIDAD
+BAJA: situaciones preventivas o hallazgos menores sin afectación inmediata conocida.
+MEDIA: incidencias que requieren evaluación y seguimiento.
+ALTA: incidencias que requieren atención prioritaria por posible impacto en la disponibilidad
+o la seguridad.
+CRÍTICA: situaciones con posible riesgo inmediato para personas, activos o continuidad del
+servicio.
+
+2. EJEMPLOS ORIENTATIVOS
+- Inspección preventiva sin hallazgos: Baja, Mantenimiento.
+- Retraso operativo: Media, Operaciones.
+- Fuga de aceite activa: Alta, Mantenimiento.
+- Anomalía técnica pendiente de evaluación: Alta, Mantenimiento.
+- Falla mecánica con posible riesgo inmediato: Crítica, Mantenimiento.
+La prioridad final se decide con los detalles del reporte, no solo con el nombre de la categoría.
+
+3. CRITERIOS PARA DETERMINAR UNA INCIDENCIA CRÍTICA
+Una incidencia se clasifica como Crítica cuando existe posible riesgo inmediato para personas,
+activos o la continuidad del servicio. Ejemplos orientativos: humo o fuego, pérdida de frenado
+o de dirección, derrame con riesgo de incendio, o una condición que impida operar con seguridad.
+Si hay duda razonable sobre el riesgo inmediato, se trata como Crítica hasta que el área
+responsable la evalúe.
+
+4. ESCALAMIENTO INMEDIATO
+- Toda incidencia Crítica se escala de inmediato mediante el mecanismo de notificación urgente
+  que esté configurado.
+- La atención de una incidencia crítica nunca depende de una reunión. La reunión, si se
+  programa, es solo complementaria.
+- Programar una reunión no equivale a resolver la incidencia.
+- No se inventan nombres, correos ni responsables: los destinatarios provienen de la
+  configuración autorizada.
+
+5. REUNIÓN DE COORDINACIÓN Y DURACIÓN
+Se recomienda cuando hay análisis conjunto, coordinación entre áreas o definición de acciones.
+Duración estándar: 30 minutos. Casos que requieren análisis más amplio: 60 minutos. La fecha y
+la hora no las decide el análisis de la incidencia: las asigna el proceso de agenda según la
+disponibilidad del calendario.
+
+6. INFORMACIÓN INSUFICIENTE
+Si el reporte no contiene información suficiente para clasificar con seguridad, debe indicarse
+expresamente qué información falta y no se inventan datos.

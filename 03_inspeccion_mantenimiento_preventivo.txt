@@ -1,0 +1,44 @@
+DOCUMENTO DE REFERENCIA PARA PRUEBAS - PROYECTO N8N METROPOLITANO
+AVISO: contenido de ejemplo redactado para probar el flujo RAG. No proviene de los
+procedimientos oficiales del Metropolitano. Debe validarse o reemplazarse por los
+documentos oficiales antes de utilizarse en operación real.
+
+INSPECCIONES Y MANTENIMIENTO PREVENTIVO
+
+1. OBJETIVO
+Describir cómo se registran las inspecciones y el mantenimiento preventivo y cómo se tratan
+sus resultados dentro de la gestión de incidencias.
+
+2. ÁREA RESPONSABLE
+Las inspecciones y el mantenimiento preventivo corresponden al área de Mantenimiento.
+
+3. TIPOS DE INSPECCIÓN
+- Inspección rutinaria: revisión periódica del estado general de unidades e instalaciones.
+- Inspección programada: revisión según el programa vigente de Mantenimiento. La frecuencia
+  exacta se define en el programa oficial y no se asume en este documento.
+- Inspección por reporte: revisión originada por una incidencia o anomalía informada.
+
+4. ASPECTOS QUE SE REVISAN (ORIENTATIVO)
+Presencia de fugas o manchas de fluidos, niveles, desgaste visible, ruidos o vibraciones
+anormales, estado de componentes de seguridad y cualquier anomalía técnica observable.
+
+5. INFORMACIÓN QUE DEBE CONTENER UN REPORTE DE MANTENIMIENTO
+- Identificador del reporte y fecha.
+- Unidad, activo o instalación inspeccionada y su ubicación.
+- Quién realiza la inspección o reporta.
+- Hallazgos observados, descritos sin suponer causas no verificadas.
+- Severidad o prioridad propuesta.
+- Acciones realizadas y acciones pendientes.
+- Recomendaciones y necesidad de seguimiento o de reunión de coordinación.
+
+6. TRATAMIENTO DE LOS RESULTADOS
+- Inspección preventiva sin hallazgos: prioridad Baja, área Mantenimiento. Se registra como
+  actividad preventiva y no requiere reunión.
+- Hallazgo menor sin afectación inmediata conocida: prioridad Baja o Media según evaluación.
+- Hallazgo que requiere evaluación y seguimiento: prioridad Media.
+- Hallazgo con posible impacto en la disponibilidad o la seguridad: prioridad Alta.
+- Hallazgo con posible riesgo inmediato: prioridad Crítica con escalamiento inmediato.
+
+7. ANOMALÍAS TÉCNICAS PENDIENTES DE EVALUACIÓN
+Se registran como incidencia de Mantenimiento. La prioridad depende de la información
+reportada; si falta información, debe indicarse expresamente y solicitarse la evaluación técnica.

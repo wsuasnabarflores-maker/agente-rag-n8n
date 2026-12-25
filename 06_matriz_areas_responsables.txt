@@ -1,0 +1,37 @@
+DOCUMENTO DE REFERENCIA PARA PRUEBAS - PROYECTO N8N METROPOLITANO
+AVISO: contenido de ejemplo redactado para probar el flujo RAG. No proviene de los
+procedimientos oficiales del Metropolitano. Debe validarse o reemplazarse por los
+documentos oficiales antes de utilizarse en operación real.
+
+MATRIZ DE ÁREAS RESPONSABLES: MANTENIMIENTO Y OPERACIONES
+
+1. ÁREA DE MANTENIMIENTO
+Responsable de: fallas mecánicas, fugas de aceite, anomalías técnicas, inspecciones y
+mantenimiento preventivo.
+
+2. ÁREA DE OPERACIONES
+Responsable de: retrasos del servicio, incidencias en ruta, afectaciones a la continuidad
+operativa y coordinación del servicio.
+
+3. CUÁNDO CORRESPONDE A MANTENIMIENTO
+Cuando el reporte describe una condición técnica del equipo o de las instalaciones: fuga,
+falla, ruido anormal, anomalía o hallazgo de inspección.
+
+4. CUÁNDO CORRESPONDE A OPERACIONES
+Cuando el reporte describe una afectación del servicio sin una causa técnica identificada:
+retraso, incidencia en ruta o problema de coordinación del servicio.
+
+5. CUÁNDO ES NECESARIO COORDINAR CON OPERACIONES
+- Si una incidencia de Mantenimiento obliga a retirar una unidad del servicio o a reemplazarla.
+- Si la incidencia afecta la continuidad operativa o la programación del servicio.
+- Si una incidencia operativa sugiere una causa técnica que Mantenimiento debe evaluar.
+- Si se requiere definir acciones conjuntas entre ambas áreas.
+
+6. COORDINACIÓN ENTRE ÁREAS
+La coordinación puede realizarse mediante una reunión de 30 minutos (estándar) o de 60 minutos
+(análisis más amplio). Las reuniones de este proceso se programan en el calendario Maintenance.
+En incidencias críticas la coordinación es complementaria: la atención inmediata no espera.
+
+7. RESPONSABLES CONCRETOS
+Este documento define áreas, no personas. Los nombres, correos y teléfonos de responsables no
+forman parte de esta matriz y no deben inventarse; se obtienen de la configuración autorizada.

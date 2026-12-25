@@ -1,0 +1,207 @@
+{
+  "name": "WF04 - Gestión de errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "07f3795e-0d1c-4516-a8d6-ca1dfb7bf41d",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "Se ejecuta cuando WF01, WF02 o WF03 fallan (asignar este workflow como \"Error workflow\" en los ajustes de cada uno)."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "fecha",
+              "type": "string",
+              "value": "={{ $now.setZone(\"America/Lima\").toFormat(\"yyyy-MM-dd HH:mm:ss\") }}"
+            },
+            {
+              "id": "a2",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $json.workflow.name }}"
+            },
+            {
+              "id": "a3",
+              "name": "nodo",
+              "type": "string",
+              "value": "={{ $json.execution.lastNodeExecuted }}"
+            },
+            {
+              "id": "a4",
+              "name": "mensaje_error",
+              "type": "string",
+              "value": "={{ (() => { const n = String($json.execution.lastNodeExecuted || \"\").toLowerCase(); const m = String($json.execution.error.message || \"\"); const t = (n + \" \" + m).toLowerCase(); const o = /openai|chat model|embeddings|agent/.test(t) ? \"OpenAI\" : /vector|retriev|rag|procedimientos/.test(t) ? \"RAG\" : /calendar|availability|evento/.test(t) ? \"Google Calendar\" : /sheet|incidencias|errores/.test(t) ? \"Google Sheets\" : \"Otro\"; return \"[\" + o + \"] \" + m; })() }}"
+            },
+            {
+              "id": "a5",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ String($json.execution.id) }}"
+            },
+            {
+              "id": "a6",
+              "name": "estado",
+              "type": "string",
+              "value": "Pendiente de revisión"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b12c2def-cd41-4e60-8427-6df515a5a4b1",
+      "name": "Preparar registro de error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "notes": "Construye las columnas de la hoja Errores. Antepone el origen del fallo (OpenAI, Google Sheets, Google Calendar o RAG) al mensaje."
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Metropolitano - Gestión de incidencias"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Errores"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $json.fecha }}",
+            "workflow": "={{ $json.workflow }}",
+            "nodo": "={{ $json.nodo }}",
+            "mensaje_error": "={{ $json.mensaje_error }}",
+            "execution_id": "={{ $json.execution_id }}",
+            "estado": "={{ $json.estado }}"
+          },
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow",
+              "displayName": "workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nodo",
+              "displayName": "nodo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mensaje_error",
+              "displayName": "mensaje_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a269cf52-689e-486f-ab49-dced6fe3b411",
+      "name": "Registrar en hoja Errores",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fcS2EL6rO7bQPX4Q",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Completar manualmente: seleccionar el documento de Google Sheets (el mismo que usa WF02) y la hoja \"Errores\"."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Preparar registro de error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar registro de error": {
+      "main": [
+        [
+          {
+            "node": "Registrar en hoja Errores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "22bc64d1-19ef-435f-83d6-3e2d9e77211c",
+  "meta": {
+    "instanceId": "a665d8f3dc49ed9e50013b2961f794bbfcc2c7b89cc3fb4b6643b03a1279446a"
+  },
+  "nodeGroups": [],
+  "id": "9rR2oKT7PTsmzK0i",
+  "tags": []
+}
